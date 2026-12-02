@@ -1,0 +1,2198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#101126">
+    <meta name="description" content="منصة تعليمية متكاملة لتعلم البرمجة والتكنولوجيا وتطوير مهاراتك.">
+    <title>أكاديمية | منصة التعلم الذكي</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <style>
+/* =========================
+   1. Global Settings
+========================= */
+
+:root {
+    --bg: #0d0f20;
+    --bg-secondary: #14172c;
+    --surface: #191d36;
+    --surface-hover: #202644;
+
+    --primary: #8b5cf6;
+    --primary-light: #a78bfa;
+    --secondary: #3b82f6;
+    --accent: #22d3ee;
+
+    --text: #f4f4ff;
+    --text-secondary: #a3a8c2;
+    --border: rgba(255,255,255,0.08);
+
+    --success: #34d399;
+    --danger: #fb7185;
+
+    --radius: 18px;
+    --radius-lg: 26px;
+
+    --shadow: 0 12px 35px rgba(0,0,0,0.2);
+    --transition: 0.25s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Tahoma, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+    min-height: 100vh;
+    direction: rtl;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+img {
+    max-width: 100%;
+}
+
+.container {
+    width: min(1150px, 92%);
+    margin-inline: auto;
+}
+
+#app {
+    min-height: 75vh;
+    padding-bottom: 70px;
+}
+
+
+/* =========================
+   2. Header & Navigation
+========================= */
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(13,15,32,0.88);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+}
+
+.nav-wrapper {
+    height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 23px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.logo-icon {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    color: white;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    font-size: 23px;
+}
+
+.logo-highlight {
+    color: var(--primary-light);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.nav-link {
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--primary-light);
+}
+
+
+/* =========================
+   3. Buttons
+========================= */
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 22px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    transition: var(--transition);
+    cursor: pointer;
+}
+
+.btn-primary {
+    color: white;
+    background: linear-gradient(120deg, #8b5cf6, #5269ef);
+    box-shadow: 0 5px 20px rgba(139,92,246,0.2);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(139,92,246,0.35);
+}
+
+.btn-secondary {
+    color: var(--text);
+    background: var(--surface);
+    border-color: var(--border);
+}
+
+.btn-secondary:hover {
+    background: var(--surface-hover);
+    border-color: var(--primary);
+}
+
+.btn-success {
+    color: #071c16;
+    background: var(--success);
+}
+
+.btn-danger {
+    color: white;
+    background: var(--danger);
+}
+
+.btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* =========================
+   4. Hero Section
+========================= */
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    padding: 100px 0 110px;
+    background:
+        radial-gradient(ellipse at 85% 35%, rgba(124,58,237,0.2), transparent 40%),
+        radial-gradient(ellipse at 10% 80%, rgba(37,99,235,0.15), transparent 40%);
+}
+
+.hero-content {
+    max-width: 720px;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 15px;
+    margin-bottom: 25px;
+    border-radius: 50px;
+    border: 1px solid rgba(167,139,250,0.25);
+    background: rgba(139,92,246,0.1);
+    color: var(--primary-light);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.hero h1 {
+    font-size: clamp(34px, 5vw, 60px);
+    font-weight: 900;
+    line-height: 1.35;
+    margin-bottom: 22px;
+}
+
+.hero h1 span {
+    background: linear-gradient(100deg, #a78bfa, #60a5fa);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    max-width: 570px;
+    color: var(--text-secondary);
+    font-size: 17px;
+    margin-bottom: 32px;
+}
+
+.hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+
+/* =========================
+   5. Sections
+========================= */
+
+.section {
+    padding: 65px 0;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.section-title {
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.section-subtitle {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.section-link {
+    color: var(--primary-light);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+
+/* =========================
+   6. Grid & Cards
+========================= */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.card {
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: var(--transition);
+    box-shadow: var(--shadow);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(139,92,246,0.5);
+    background: var(--surface-hover);
+}
+
+.course-card {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.course-icon {
+    width: 60px;
+    height: 60px;
+    display: grid;
+    place-items: center;
+    background: rgba(139,92,246,0.13);
+    border-radius: 17px;
+    font-size: 30px;
+}
+
+.course-card h3 {
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.course-card p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.course-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--text-secondary);
+    font-size: 12px;
+    gap: 10px;
+}
+
+.level {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 30px;
+    color: #a78bfa;
+    background: rgba(139,92,246,0.12);
+    font-size: 12px;
+}
+
+.course-card .btn {
+    width: 100%;
+    margin-top: auto;
+}
+
+
+/* =========================
+   7. Progress Bar
+========================= */
+
+.progress {
+    width: 100%;
+    height: 9px;
+    overflow: hidden;
+    border-radius: 30px;
+    background: #292d48;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+    transition: width 0.5s ease;
+}
+
+.progress-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+
+/* =========================
+   8. Page Headers
+========================= */
+
+.page-header {
+    padding: 55px 0 35px;
+    background:
+        radial-gradient(ellipse at 80% 0%, rgba(139,92,246,0.15), transparent 50%);
+}
+
+.page-header h1 {
+    font-size: 34px;
+    font-weight: 900;
+    margin-bottom: 8px;
+}
+
+.page-header p {
+    color: var(--text-secondary);
+}
+
+
+/* =========================
+   9. Course Details
+========================= */
+
+.course-details {
+    padding: 35px 0;
+}
+
+.course-layout {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 25px;
+    align-items: start;
+}
+
+.lesson-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.lesson-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 17px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    transition: var(--transition);
+}
+
+.lesson-item:hover {
+    border-color: var(--primary);
+}
+
+.lesson-item.done {
+    border-color: rgba(52,211,153,0.35);
+}
+
+.lesson-content {
+    padding: 30px;
+    margin-top: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.lesson-content h2 {
+    margin-bottom: 20px;
+}
+
+.lesson-content p {
+    color: var(--text-secondary);
+    line-height: 2.2;
+}
+
+
+/* =========================
+   10. Quiz
+========================= */
+
+.quiz-container {
+    max-width: 750px;
+    margin: 35px auto;
+}
+
+.quiz-question {
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 22px;
+}
+
+.quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.quiz-option {
+    padding: 15px 18px;
+    text-align: right;
+    color: var(--text);
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.quiz-option:hover {
+    border-color: var(--primary);
+    background: rgba(139,92,246,0.1);
+}
+
+.quiz-option.selected {
+    border-color: var(--primary);
+    background: rgba(139,92,246,0.2);
+}
+
+.quiz-result {
+    text-align: center;
+    padding: 35px;
+}
+
+.quiz-result h2 {
+    font-size: 27px;
+    margin-bottom: 15px;
+}
+
+
+/* =========================
+   11. Dashboard
+========================= */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.dashboard-card {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.dashboard-card-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.dashboard-card-header h3 {
+    font-size: 17px;
+}
+
+.dashboard-stats {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+
+/* =========================
+   12. Empty States
+========================= */
+
+.empty-state {
+    padding: 55px 20px;
+    text-align: center;
+    background: var(--surface);
+    border: 1px dashed rgba(167,139,250,0.3);
+    border-radius: var(--radius);
+}
+
+.empty-state .empty-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.empty-state h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.empty-state p {
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+}
+
+
+/* =========================
+   13. Footer
+========================= */
+
+.footer {
+    border-top: 1px solid var(--border);
+    background: var(--bg-secondary);
+    padding: 30px 0;
+}
+
+.footer-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.footer-content p,
+.footer-copy {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+
+/* =========================
+   14. Utility Classes
+========================= */
+
+.text-primary {
+    color: var(--primary-light);
+}
+
+.text-secondary {
+    color: var(--text-secondary);
+}
+
+.text-success {
+    color: var(--success);
+}
+
+.text-center {
+    text-align: center;
+}
+
+.mt-1 {
+    margin-top: 10px;
+}
+
+.mt-2 {
+    margin-top: 20px;
+}
+
+.mt-3 {
+    margin-top: 30px;
+}
+
+.mb-2 {
+    margin-bottom: 20px;
+}
+
+.w-full {
+    width: 100%;
+}
+
+.flex {
+    display: flex;
+}
+
+.flex-between {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.gap-2 {
+    gap: 15px;
+}
+
+
+/* =========================
+   15. Responsive Design
+========================= */
+
+@media (max-width: 900px) {
+    .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .course-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 75px 0;
+    }
+}
+
+@media (max-width: 650px) {
+    .nav-wrapper {
+        height: auto;
+        min-height: 70px;
+        flex-wrap: wrap;
+        padding-top: 12px;
+        padding-bottom: 12px;
+        gap: 12px;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .logo-icon {
+        width: 34px;
+        height: 34px;
+    }
+
+    .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 0;
+        border-top: 1px solid var(--border);
+        padding-top: 10px;
+    }
+
+    .nav-link {
+        flex: 1;
+        text-align: center;
+        font-size: 13px;
+    }
+
+    .nav-cta {
+        padding: 8px 13px;
+        font-size: 12px;
+    }
+
+    .hero {
+        padding: 65px 0;
+    }
+
+    .hero h1 {
+        font-size: 35px;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+
+    .section {
+        padding: 45px 0;
+    }
+
+    .section-title {
+        font-size: 22px;
+    }
+
+    .section-header {
+        align-items: flex-start;
+    }
+
+    .grid,
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .page-header {
+        padding: 40px 0 25px;
+    }
+
+    .page-header h1 {
+        font-size: 27px;
+    }
+
+    .lesson-content {
+        padding: 20px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .dashboard-stats {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 380px) {
+    .hero h1 {
+        font-size: 29px;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-actions .btn {
+        width: 100%;
+    }
+
+    .section-header {
+        flex-direction: column;
+    }
+}
+
+
+/* =========================
+   16. Scrollbar
+========================= */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #45416c;
+    border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary);
+}
+
+
+/* =========================
+   17. Selection
+========================= */
+
+::selection {
+    background: var(--primary);
+    color: white;
+}
+</style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container nav-wrapper">
+
+            <a href="#/" class="logo">
+                <span class="logo-icon">✦</span>
+                <span>أكاديمية<span class="logo-highlight">.</span></span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="#/" class="nav-link">الرئيسية</a>
+                <a href="#/courses" class="nav-link">الدورات</a>
+                <a href="#/dashboard" class="nav-link">لوحتي</a>
+            </nav>
+
+            <a href="#/courses" class="btn btn-primary nav-cta">
+                ابدأ التعلم
+                <span>←</span>
+            </a>
+
+        </div>
+    </header>
+
+    <main id="app"></main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <a href="#/" class="logo">
+                <span class="logo-icon">✦</span>
+                <span>أكاديمية<span class="logo-highlight">.</span></span>
+            </a>
+
+            <p>تعلم اليوم، واصنع مستقبلك غدًا.</p>
+
+            <span class="footer-copy">© 2026 جميع الحقوق محفوظة</span>
+        </div>
+    </footer>
+
+    <script>
+window.COURSES = [
+
+  {
+
+    id: "c1",
+
+    title: "برمجة بايثون",
+
+    desc: "تعلّم أساسيات البرمجة بلغة بايثون خطوة بخطوة، واكتب أول برامجك بنفسك.",
+
+    icon: "🐍",
+
+    level: "مبتدئ",
+
+    lessons: [
+
+      {
+
+        id: "l1",
+
+        title: "ما هي البرمجة ولماذا بايثون؟",
+
+        content: "البرمجة هي كتابة تعليمات يفهمها الحاسوب لينفذ مهام محددة. بايثون لغة سهلة وقريبة من اللغة الإنجليزية، لذلك تُعد خيارًا مثاليًا للمبتدئين. تُستخدم بايثون في تطوير المواقع وتحليل البيانات والذكاء الاصطناعي."
+
+      },
+
+      {
+
+        id: "l2",
+
+        title: "المتغيرات وأنواع البيانات",
+
+        content: "المتغير هو مكان في الذاكرة نخزن فيه قيمة لنستخدمها لاحقًا، مثل الاسم أو العمر. في بايثون أنواع بيانات أساسية مثل الأرقام والنصوص والقيم المنطقية. فهم هذه الأنواع يساعدك على كتابة برامج صحيحة تتجنب الأخطاء الشائعة."
+
+      },
+
+      {
+
+        id: "l3",
+
+        title: "الشروط والحلقات",
+
+        content: "جملة if تتيح للبرنامج اتخاذ قرارات بناءً على شروط، مثل التحقق من كلمة المرور. الحلقات مثل for وwhile تكرر تنفيذ كود معين دون إعادة كتابته. بهاتين الأداتين تستطيع بناء برامج تتفاعل مع المستخدم وتعالج البيانات."
+
+      }
+
+    ],
+
+    quiz: [
+
+      {
+
+        q: "ما هي بايثون؟",
+
+        options: ["لغة برمجة", "نوع من الحواسيب", "برنامج لتصميم الصور"],
+
+        answer: 0
+
+      },
+
+      {
+
+        q: "أي مما يلي يُستخدم لتخزين قيمة في بايثون؟",
+
+        options: ["المتغير", "الطابعة", "المتصفح"],
+
+        answer: 0
+
+      },
+
+      {
+
+        q: "أي أداة تُستخدم لتكرار تنفيذ كود معين؟",
+
+        options: ["الحلقة", "التعليق", "الملف"],
+
+        answer: 0
+
+      }
+
+    ]
+
+  },
+
+  {
+
+    id: "c2",
+
+    title: "تصميم جرافيك",
+
+    desc: "تعلّم مبادئ التصميم والألوان والخطوط، وصمّم منشورات وشعارات جذابة.",
+
+    icon: "🎨",
+
+    level: "مبتدئ",
+
+    lessons: [
+
+      {
+
+        id: "l1",
+
+        title: "مبادئ التصميم الأساسية",
+
+        content: "التصميم الجيد يقوم على التوازن والتباين والتسلسل البصري الذي يقود عين المشاهد. قبل فتح أي برنامج، حدد هدف التصميم وجمهوره والرسالة التي تريد إيصالها. التصميم الناجح هو الذي يوصل الرسالة بوضوح وبأقل قدر من التشتيت."
+
+      },
+
+      {
+
+        id: "l2",
+
+        title: "نظرية الألوان",
+
+        content: "الألوان تؤثر في مشاعر المشاهد، فالأزرق يوحي بالثقة والهدوء، والأحمر يوحي بالحماس والطاقة. استخدم لوحة ألوان محدودة ومتناسقة بدلًا من ألوان كثيرة متضاربة. أدوات مثل عجلة الألوان تساعدك على اختيار تركيبات متناغمة."
+
+      },
+
+      {
+
+        id: "l3",
+
+        title: "الخطوط والتكوين",
+
+        content: "اختيار الخط المناسب لا يقل أهمية عن الصورة، فالخط يعكس شخصية التصميم. استخدم خطًا واحدًا للعناوين وآخر للنصوص، وتجنب الخطوط الكثيرة في التصميم الواحد. وزّع العناصر بمساحات فارغة كافية ليبدو التصميم منظمًا ومريحًا للعين."
+
+      }
+
+    ],
+
+    quiz: [
+
+      {
+
+        q: "ما الذي يقود عين المشاهد في التصميم؟",
+
+        options: ["التسلسل البصري", "حجم الملف", "اسم البرنامج"],
+
+        answer: 0
+
+      },
+
+      {
+
+        q: "أي لون يوحي بالثقة والهدوء؟",
+
+        options: ["الأزرق", "الأحمر", "الأصفر"],
+
+        answer: 0
+
+      },
+
+      {
+
+        q: "كم خطًا يُنصح باستخدامه في التصميم الواحد؟",
+
+        options: ["خط أو خطان", "خمسة خطوط", "عشرة خطوط"],
+
+        answer: 0
+
+      }
+
+    ]
+
+  },
+
+  {
+
+    id: "c3",
+
+    title: "لغة إنجليزية",
+
+    desc: "طوّر مفرداتك وقواعدك ومحادثتك بالإنجليزية من خلال دروس عملية قصيرة.",
+
+    icon: "🇬🇧",
+
+    level: "مبتدئ",
+
+    lessons: [
+
+      {
+
+        id: "l1",
+
+        title: "التحية والتعارف",
+
+        content: "تعلّم عبارات التحية مثل Hello وGood morning، وكيف تسأل عن الاسم والحال. جملة How are you تعني كيف حالك، والرد الشائع هو I'm fine, thank you. مارس هذه العبارات بصوت مرتفع لتثبيتها في ذاكرتك."
+
+      },
+
+      {
+
+        id: "l2",
+
+        title: "الأزمنة الأساسية",
+
+        content: "الزمن المضارع البسيط يصف العادات والحقائق، مثل I study every day. والزمن الماضي البسيط يصف أحداثًا انتهت، مثل I visited Cairo last year. ابدأ بهذين الزمنين قبل الانتقال إلى الأزمنة الأكثر تعقيدًا."
+
+      },
+
+      {
+
+        id: "l3",
+
+        title: "المحادثة اليومية",
+
+        content: "في المحادثة اليومية ستستخدم عبارات مثل Can I help you وHow much is this. استمع إلى الناطقين بالإنجليزية وقلّد نطقهم بدلًا من الترجمة حرفيًا من العربية. خصص عشر دقائق يوميًا للاستماع أو التحدث لتتقدم بسرعة."
+
+      }
+
+    ],
+
+    quiz: [
+
+      {
+
+        q: "ما معنى How are you؟",
+
+        options: ["كيف حالك؟", "ما اسمك؟", "أين تسكن؟"],
+
+        answer: 0
+
+      },
+
+      {
+
+        q: "أي جملة في الزمن الماضي البسيط؟",
+
+        options: ["I visited Cairo last year", "I study every day", "I will travel tomorrow"],
+
+        answer: 0
+
+      },
+
+      {
+
+        q: "ما أفضل طريقة لتثبيت العبارات الجديدة؟",
+
+        options: ["ممارسة النطق بصوت مرتفع", "حفظ القواميس كاملة", "تجنب التحدث"],
+
+        answer: 0
+
+      }
+
+    ]
+
+  },
+
+  {
+
+    id: "c4",
+
+    title: "ريادة أعمال",
+
+    desc: "حوّل فكرتك إلى مشروع ناجح: من دراسة السوق إلى خطة العمل والتسويق.",
+
+    icon: "💡",
+
+    level: "متوسط",
+
+    lessons: [
+
+      {
+
+        id: "l1",
+
+        title: "من الفكرة إلى الفرصة",
+
+        content: "ليست كل فكرة فرصة تجارية، فالفرصة الحقيقية تحل مشكلة واضحة لفئة محددة من العملاء. اسأل نفسك: من الذي يعاني من هذه المشكلة، وهل يدفع لحلها؟ اختبر فكرتك بالحديث مع عملاء محتملين قبل إنفاق أي مال."
+
+      },
+
+      {
+
+        id: "l2",
+
+        title: "دراسة السوق والمنافسين",
+
+        content: "دراسة السوق تعني معرفة حجم الطلب وأسعار المنافسين وما يميزك عنهم. راقب منافسيك لتتعلم من نجاحاتهم وتتجنب أخطاءهم، ولا تقلّدهم تقليدًا أعمى. ابحث عن فجوة في السوق يمكنك ملؤها بخدمة أو منتج أفضل."
+
+      },
+
+      {
+
+        id: "l3",
+
+        title: "خطة العمل والبداية الصغيرة",
+
+        content: "خطة العمل تحدد منتجك وجمهورك وأسعارك وكيف ستصل إلى عملائك. ابدأ بنسخة مصغرة من منتجك وجربها مع عدد قليل من العملاء قبل التوسع. راقب التكاليف والإيرادات منذ اليوم الأول، لأن إدارة المال أهم من حجم المبيعات وحده."
+
+      }
+
+    ],
+
+    quiz: [
+
+      {
+
+        q: "ما الذي يميز الفرصة التجارية عن الفكرة العادية؟",
+
+        options: ["أنها تحل مشكلة لفئة من العملاء", "أنها فكرة جديدة تمامًا", "أنها تحتاج رأس مال كبير"],
+
+        answer: 0
+
+      },
+
+      {
+
+        q: "لماذا ندرس المنافسين؟",
+
+        options: ["لنتعلم من نجاحاتهم ونتجنب أخطاءهم", "لنقلدهم تقليدًا أعمى", "لنخفض أسعارنا دائمًا"],
+
+        answer: 0
+
+      },
+
+      {
+
+        q: "ما أول خطوة عملية بعد كتابة خطة العمل؟",
+
+        options: ["إطلاق نسخة مصغرة وتجربتها مع عملاء", "استئجار مقر كبير فورًا", "إنفاق كل رأس المال على الإعلانات"],
+
+        answer: 0
+
+      }
+
+    ]
+
+  }
+
+];
+window.COURSES.push(
+
+  {
+
+    id: "c5",
+
+    title: "تسويق رقمي",
+
+    desc: "تعلّم كيف تصل إلى جمهورك عبر السوشيال ميديا والإعلانات والمحتوى، وتحول المتابعين إلى عملاء.",
+
+    icon: "📣",
+
+    level: "مبتدئ",
+
+    lessons: [
+
+      {
+
+        id: "l1",
+
+        title: "ما هو التسويق الرقمي؟",
+
+        content: "التسويق الرقمي هو الترويج للمنتجات والخدمات عبر الإنترنت بدلًا من الوسائل التقليدية مثل التلفزيون والصحف. يشمل السوشيال ميديا ومحركات البحث والبريد الإلكتروني والإعلانات المدفوعة. ميزته الكبرى أنك تستطيع قياس النتائج بدقة ومعرفة كم شخص شاهد إعلانك وتفاعل معه. كما أن تكلفته أقل بكثير من الإعلانات التقليدية، فيستطيع حتى المشروع الصغير الوصول إلى آلاف العملاء."
+
+      },
+
+      {
+
+        id: "l2",
+
+        title: "التسويق عبر السوشيال ميديا",
+
+        content: "كل منصة لها جمهور مختلف، فانستغرام وفيسبوك مناسبان للصور والفيديوهات، بينما تيك توك يفضل الفيديوهات القصيرة السريعة. حدد أولًا أين يوجد جمهورك، ثم انشر محتوى يناسب طبيعة المنصة وليس نفس المحتوى في كل مكان. التفاعل مع التعليقات والرسائل لا يقل أهمية عن النشر نفسه، لأنه يبني ثقة الجمهور بعلامتك. تابع الإحصائيات لتعرف أي منشورات تجذب جمهورك أكثر وكرر ما ينجح."
+
+      },
+
+      {
+
+        id: "l3",
+
+        title: "الإعلانات المدفوعة",
+
+        content: "الإعلانات المدفوعة تتيح لك استهداف أشخاص محددين حسب العمر والاهتمامات والموقع الجغرافي. قبل تشغيل أي إعلان، حدد هدفًا واضحًا مثل زيادة المبيعات أو جمع بيانات العملاء. ابدأ بميزانية صغيرة وجرب عدة نسخ من الإعلان لتكتشف أيها يحقق نتائج أفضل. لا تنسَ قياس العائد على الاستثمار، فالإعلان الناجح هو الذي يعيد أضعاف ما أنفقته عليه."
+
+      },
+
+      {
+
+        id: "l4",
+
+        title: "التسويق بالمحتوى وتحسين محركات البحث",
+
+        content: "التسويق بالمحتوى يعني تقديم معلومات مفيدة لجمهورك، مثل مقالات وفيديوهات، ليصل إليك العملاء بأنفسهم بدلًا من ملاحقتهم بالإعلانات. تحسين محركات البحث SEO يجعل موقعك يظهر في النتائج الأولى عندما يبحث الناس عن منتجك. استخدم الكلمات التي يبحث عنها جمهورك فعليًا في عناوين مقالاتك ووصف منتجاتك. المحتوى الجيد يبني ثقة طويلة المدى، وقد يجلب لك عملاء لسنوات دون تكلفة إضافية."
+
+      }
+
+    ],
+
+    quiz: [
+
+      {
+
+        q: "ما الميزة الكبرى للتسويق الرقمي مقارنة بالإعلانات التقليدية؟",
+
+        options: ["إمكانية قياس النتائج بدقة", "أنه لا يحتاج إلى إنترنت", "أنه يعمل بدون جمهور"],
+
+        answer: 0
+
+      },
+
+      {
+
+        q: "ما أول خطوة قبل النشر على السوشيال ميديا؟",
+
+        options: ["تحديد أين يوجد جمهورك", "شراء متابعين", "النشر في كل المنصات بنفس المحتوى"],
+
+        answer: 0
+
+      },
+
+      {
+
+        q: "ما الذي يجب تحديده قبل تشغيل إعلان مدفوع؟",
+
+        options: ["هدف واضح للإعلان", "أغلى ميزانية ممكنة", "أكبر عدد من الصور"],
+
+        answer: 0
+
+      },
+
+      {
+
+        q: "ماذا يعني SEO؟",
+
+        options: ["تحسين ظهور موقعك في نتائج البحث", "برنامج لتصميم الإعلانات", "نوع من الإعلانات التلفزيونية"],
+
+        answer: 0
+
+      }
+
+    ]
+
+  },
+
+  {
+
+    id: "c6",
+
+    title: "رياضيات للمرحلة الثانوية",
+
+    desc: "راجع أهم مفاهيم الرياضيات للثانوية: المعادلات والدوال والمثلثات، مع أمثلة مبسطة وخطوات واضحة.",
+
+    icon: "📐",
+
+    level: "متوسط",
+
+    lessons: [
+
+      {
+
+        id: "l1",
+
+        title: "المعادلات من الدرجة الأولى",
+
+        content: "المعادلة من الدرجة الأولى هي معادلة يكون فيها المجهول مرفوعًا للأس واحد، مثل 2س + 3 = 11. لحلها نعزل المجهول في طرف بجمع أو طرح أو ضرب أو قسمة الطرفين بنفس العدد. في مثالنا نطرح 3 من الطرفين فيصبح 2س = 8، ثم نقسم على 2 فيكون س = 4. تحقق دائمًا من حلك بتعويض القيمة في المعادلة الأصلية."
+
+      },
+
+      {
+
+        id: "l2",
+
+        title: "الدوال وأنواعها",
+
+        content: "الدالة هي علاقة تربط كل قيمة مدخلة بقيمة مخرجة واحدة فقط، مثل دالة تحويل الدرجات من مئوية إلى فهرنهايت. الدالة الخطية تمثلها معادلة من الصورة ص = م س + ب، وبيانيًا تكون خطًا مستقيمًا. أما الدالة التربيعية فبيانها منحنى على شكل حرف U يسمى القطع المكافئ. فهم شكل الدالة يساعدك على تخيل سلوكها قبل حل أي مسألة."
+
+      },
+
+      {
+
+        id: "l3",
+
+        title: "المثلثات ونسبها",
+
+        content: "في المثلث القائم الزاوية، جيب الزاوية يساوي المقابل على الوتر، وجيب التمام يساوي المجاور على الوتر، والظل يساوي المقابل على المجاور. هذه النسب ثابتة لأي مثلث قائم مهما كان حجمه، لأنها تعتمد على الزاوية فقط. تُستخدم النسب المثلثية لحساب أطوال مجهولة، مثل ارتفاع مبنى من خلال طول ظله. احفظ هذه التعريفات جيدًا، فهي أساس كل مسائل المثلثات في الامتحان."
+
+      },
+
+      {
+
+        id: "l4",
+
+        title: "الاحتمالات والإحصاء",
+
+        content: "الاحتمال هو نسبة عدد النتائج المرغوبة إلى عدد كل النتائج الممكنة، فاحتمال ظهور العدد 6 عند رمي حجر نرد هو واحد من ستة. إذا كان الحدثان مستقلين، يُحسب احتمال وقوعهما معًا بضرب احتماليهما. أما الوسط الحسابي فيقيس متوسط مجموعة بيانات، والوسيط هو القيمة الوسطى بعد الترتيب. هذه المفاهيم تظهر كثيرًا في الحياة اليومية، من الألعاب إلى توقعات الطقس."
+
+      }
+
+    ],
+
+    quiz: [
+
+      {
+
+        q: "ما حل المعادلة 2س + 3 = 11؟",
+
+        options: ["س = 4", "س = 7", "س = 14"],
+
+        answer: 0
+
+      },
+
+      {
+
+        q: "ما الشكل البياني للدالة التربيعية؟",
+
+        options: ["قطع مكافئ", "خط مستقيم", "دائرة"],
+
+        answer: 0
+
+      },
+
+      {
+
+        q: "في المثلث القائم، جيب الزاوية يساوي؟",
+
+        options: ["المقابل على الوتر", "المجاور على الوتر", "الوتر على المقابل"],
+
+        answer: 0
+
+      },
+
+      {
+
+        q: "ما احتمال ظهور العدد 6 عند رمي حجر نرد؟",
+
+        options: ["واحد من ستة", "واحد من اثنين", "واحد من ثلاثة"],
+
+        answer: 0
+
+      }
+
+    ]
+
+  },
+
+  {
+
+    id: "c7",
+
+    title: "تطوير مواقع HTML وCSS",
+
+    desc: "ابنِ أول موقع لك من الصفر: هيكل الصفحة بـHTML وتنسيقها بـCSS، دون أي مكتبات خارجية.",
+
+    icon: "🌐",
+
+    level: "مبتدئ",
+
+    lessons: [
+
+      {
+
+        id: "l1",
+
+        title: "ما هو HTML؟",
+
+        content: "HTML هي لغة بناء هيكل صفحات الويب، وليست لغة برمجة بل لغة وسم. الصفحة تتكون من وسوم مثل h1 للعنوان وp للفقرة وimg للصورة. كل وسم له فتح وإغلاق، والمتصفح يقرأ هذه الوسوم ليعرض الصفحة. عندما تكتب أول ملف HTML وتفتحه في المتصفح، تكون قد أنشأت أول صفحة ويب في حياتك."
+
+      },
+
+      {
+
+        id: "l2",
+
+        title: "الروابط والصور والقوائم",
+
+        content: "وسم a ينشئ رابطًا لصفحة أخرى أو لموقع خارجي، وخاصية href تحدد وجهة الرابط. وسم img يعرض صورة من خلال خاصية src، ويجب دائمًا إضافة خاصية alt لوصف الصورة. القوائم تنظم المحتوى، فالقائمة غير المرتبة ul تستخدم نقاطًا، والمرتبة ol تستخدم أرقامًا. هذه الوسوم هي لبنات بناء معظم صفحات الإنترنت التي تزورها يوميًا."
+
+      },
+
+      {
+
+        id: "l3",
+
+        title: "أساسيات CSS",
+
+        content: "CSS هي لغة تنسيق صفحات الويب، تتحكم في الألوان والخطوط والأحجام والمسافات. تكتب قاعدة CSS بتحديد العنصر ثم وضع خصائصه بين قوسين، مثل تغيير لون العنوان إلى الأزرق. يمكنك استهداف عنصر باسمه أو بكلاس أو بمعرف id، والكلاس هو الأكثر استخدامًا لأنه يعيد الاستخدام. ملف CSS منفصل عن HTML يجعل موقعك أسهل في الصيانة والتعديل."
+
+      },
+
+      {
+
+        id: "l4",
+
+        title: "التخطيط والتصميم المتجاوب",
+
+        content: "التخطيط يحدد ترتيب العناصر في الصفحة، وأشهر أدواته الحديثة Flexbox وGrid. التصميم المتجاوب يعني أن موقعك يعرض بشكل جيد على الهاتف والحاسوب معًا دون تشويه. استخدم وحدات مرنة ونسبًا مئوية بدلًا من أبعاد ثابتة، واختبر موقعك بعرض صغير. قاعدة media query تتيح لك تغيير التنسيق حسب عرض الشاشة، فتكبر الخطوط أو تعيد ترتيب الأعمدة."
+
+      }
+
+    ],
+
+    quiz: [
+
+      {
+
+        q: "ما وظيفة HTML؟",
+
+        options: ["بناء هيكل صفحة الويب", "تنسيق الألوان والخطوط", "تخزين البيانات"],
+
+        answer: 0
+
+      },
+
+      {
+
+        q: "أي وسم يُستخدم لإنشاء رابط؟",
+
+        options: ["a", "img", "p"],
+
+        answer: 0
+
+      },
+
+      {
+
+        q: "ما وظيفة CSS؟",
+
+        options: ["تنسيق صفحات الويب", "إنشاء قواعد البيانات", "تشغيل الخوادم"],
+
+        answer: 0
+
+      },
+
+      {
+
+        q: "أي أداة تُستخدم لجعل الموقع متجاوبًا مع عرض الشاشة؟",
+
+        options: ["media query", "حجر النرد", "الجداول فقط"],
+
+        answer: 0
+
+      }
+
+    ]
+
+  },
+
+  {
+
+    id: "c8",
+
+    title: "الذكاء الاصطناعي للمبتدئين",
+
+    desc: "افهم ما هو الذكاء الاصطناعي وكيف يعمل تعلم الآلة، وجرّب أدواته في حياتك اليومية.",
+
+    icon: "🤖",
+
+    level: "مبتدئ",
+
+    lessons: [
+
+      {
+
+        id: "l1",
+
+        title: "ما هو الذكاء الاصطناعي؟",
+
+        content: "الذكاء الاصطناعي هو قدرة الحاسوب على أداء مهام كانت تتطلب ذكاءً بشريًا، مثل فهم اللغة وتمييز الصور واتخاذ القرارات. هو ليس روبوتًا واعيًا كما في الأفلام، بل برامج تتعلم أنماطًا من البيانات لتتوقع النتائج. تستخدمه يوميًا دون أن تنتبه، في ترجمة جوجل واقتراحات يوتيوب والمساعدات الصوتية. فهم حدوده وإمكاناته يساعدك على استخدامه بذكاء بدلًا من الخوف منه."
+
+      },
+
+      {
+
+        id: "l2",
+
+        title: "كيف يتعلم الحاسوب؟",
+
+        content: "تعلم الآلة هو فرع من الذكاء الاصطناعي يتعلم فيه الحاسوب من الأمثلة بدلًا من تلقي تعليمات صريحة لكل حالة. فلكي يميز الحاسوب بين صور القطط والكلاب، نعرض عليه آلاف الصور المصنفة فيتعلم الفروق بنفسه. كلما زادت جودة البيانات وتنوعها، كان التعلم أدق وأفضل. هذا هو السبب في أن البيانات تُسمى وقود الذكاء الاصطناعي."
+
+      },
+
+      {
+
+        id: "l3",
+
+        title: "أنواع الذكاء الاصطناعي",
+
+        content: "التعلم الموجه يستخدم بيانات مصنفة مسبقًا، مثل صور مكتوب عليها نوع الحيوان، ليتعلم الحاسوب التصنيف. التعلم غير الموجه يكتشف أنماطًا في بيانات غير مصنفة، مثل تجميع العملاء المتشابهين في مجموعات. أما التعلم المعزز فيتعلم الحاسوب بالتجربة والخطأ مع مكافأة على القرارات الصحيحة، كما في تدريب برامج الألعاب. اختيار النوع المناسب يعتمد على طبيعة المشكلة والبيانات المتاحة لديك."
+
+      },
+
+      {
+
+        id: "l4",
+
+        title: "استخدامات الذكاء الاصطناعي وأخلاقياته",
+
+        content: "يُستخدم الذكاء الاصطناعي في الطب لتشخيص الأمراض، وفي التعليم لتخصيص الدروس لكل طالب، وفي الترجمة والكتابة والتصميم. لكن استخدامه يثير أسئلة أخلاقية مهمة، مثل خصوصية البيانات وانحياز النماذج ضد فئات معينة من الناس. لا تثق في إجابات الذكاء الاصطناعي دون تحقق، فقد يخطئ أو يخترع معلومات تبدو مقنعة. تعلّم كتابة أسئلة واضحة ومحددة لتحصل على أفضل النتائج من هذه الأدوات."
+
+      }
+
+    ],
+
+    quiz: [
+
+      {
+
+        q: "ما هو الذكاء الاصطناعي ببساطة؟",
+
+        options: ["قدرة الحاسوب على أداء مهام تتطلب ذكاءً بشريًا", "روبوت واعٍ مثل الإنسان", "نوع جديد من الحواسيب"],
+
+        answer: 0
+
+      },
+
+      {
+
+        q: "كيف يتعلم الحاسوب في تعلم الآلة؟",
+
+        options: ["من الأمثلة والبيانات", "من قراءة الكتب الورقية فقط", "من مشاهدة التلفزيون"],
+
+        answer: 0
+
+      },
+
+      {
+
+        q: "أي نوع تعلم يستخدم بيانات مصنفة مسبقًا؟",
+
+        options: ["التعلم الموجه", "التعلم غير الموجه", "التعلم المعزز"],
+
+        answer: 0
+
+      },
+
+      {
+
+        q: "ما أهم قاعدة عند استخدام أدوات الذكاء الاصطناعي؟",
+
+        options: ["التحقق من الإجابات قبل تصديقها", "تصديق كل ما يقوله", "عدم طرح أي أسئلة"],
+
+        answer: 0
+
+      }
+
+    ]
+
+  }
+
+);
+
+
+</script>
+    <script>
+(function () {
+  "use strict";
+  var KEY = "edu_progress";
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      var data = raw ? JSON.parse(raw) : null;
+      if (!data || typeof data !== "object") data = {};
+      if (!data.lessons || typeof data.lessons !== "object") data.lessons = {};
+      if (!data.quiz || typeof data.quiz !== "object") data.quiz = {};
+      return data;
+    } catch (e) {
+      return { lessons: {}, quiz: {} };
+    }
+  }
+
+  function save(data) {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(data));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function findCourse(courseId) {
+    var list = Array.isArray(window.COURSES) ? window.COURSES : [];
+    for (var i = 0; i < list.length; i++) {
+      if (list[i] && list[i].id === courseId) return list[i];
+    }
+    return null;
+
+  }
+
+  window.Progress = {
+    markLesson: function (courseId, lessonId) {
+      if (!courseId || !lessonId) return;
+      var data = load();
+      if (!Array.isArray(data.lessons[courseId])) data.lessons[courseId] = [];
+      if (data.lessons[courseId].indexOf(lessonId) === -1) {
+        data.lessons[courseId].push(lessonId);
+        save(data);
+      }
+    },
+
+    isDone: function (courseId, lessonId) {
+      var arr = load().lessons[courseId];
+      return Array.isArray(arr) && arr.indexOf(lessonId) !== -1;
+    },
+
+    percent: function (courseId) {
+      var course = findCourse(courseId);
+      if (!course || !Array.isArray(course.lessons) || !course.lessons.length) return 0;
+      var done = 0;
+      for (var i = 0; i < course.lessons.length; i++) {
+        if (this.isDone(courseId, course.lessons[i].id)) done++;
+      }
+      return Math.round((done / course.lessons.length) * 100);
+    },
+
+    saveQuiz: function (courseId, scorePercent) {
+      var n = Number(scorePercent);
+      if (!courseId || !isFinite(n)) return;
+      var data = load();
+
+      data.quiz[courseId] = Math.max(0, Math.min(100, Math.round(n)));
+      save(data);
+    },
+
+    getQuiz: function (courseId) {
+      var v = load().quiz[courseId];
+      return typeof v === "number" && isFinite(v) ? v : null;
+    },
+
+    reset: function () {
+      try {
+        localStorage.removeItem(KEY);
+      } catch (e) {}
+    }
+  };
+})();
+</script>
+    <script>
+(function () {
+  "use strict";
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined && text !== null) n.textContent = text;
+    return n;
+  }
+
+  function render(container, quiz, onDone) {
+    if (!container) return;
+    container.innerHTML = "";
+
+    if (!Array.isArray(quiz) || !quiz.length) {
+      container.appendChild(el("p", "", "لا يوجد اختبار لهذه الدورة."));
+      return;
+    }
+
+    var index = 0;
+    var correct = 0;
+
+    function showQuestion() {
+      container.innerHTML = "";
+      var item = quiz[index] || {};
+      var options = Array.isArray(item.options) ? item.options : [];
+      var answered = false;
+
+      var box = el("div", "card quiz-box");
+      box.appendChild(el("p", "quiz-count", "السؤال " + (index + 1) + " من " + quiz.length));
+      box.appendChild(el("h3", "quiz-q", item.q || ""));
+
+
+      var list = el("div", "quiz-options");
+      var buttons = [];
+      var nextBtn = el("button", "btn quiz-next", index === quiz.length - 1 ? "إنهاء" : "التالي");
+      nextBtn.type = "button";
+      nextBtn.style.display = "none";
+
+      options.forEach(function (opt, i) {
+        var b = el("button", "btn quiz-option", opt);
+        b.type = "button";
+        b.addEventListener("click", function () {
+          if (answered) return;
+          answered = true;
+          var ok = i === item.answer;
+          if (ok) correct++;
+          buttons.forEach(function (x, j) {
+            x.disabled = true;
+            if (j === item.answer) x.classList.add("correct");
+            else if (j === i) x.classList.add("wrong");
+          });
+          nextBtn.style.display = "";
+        });
+        buttons.push(b);
+        list.appendChild(b);
+      });
+
+      nextBtn.addEventListener("click", function () {
+        index++;
+        if (index < quiz.length) showQuestion();
+        else showResult();
+      });
+
+      box.appendChild(list);
+
+      box.appendChild(nextBtn);
+      container.appendChild(box);
+    }
+
+    function showResult() {
+      var score = Math.round((correct / quiz.length) * 100);
+      container.innerHTML = "";
+      var box = el("div", "card quiz-result");
+      box.appendChild(el("h3", "", "النتيجة: " + score + "%"));
+      box.appendChild(el("p", "", "أجبت بشكل صحيح على " + correct + " من " + quiz.length));
+      var retry = el("button", "btn", "إعادة الاختبار");
+      retry.type = "button";
+      retry.addEventListener("click", function () {
+        index = 0;
+        correct = 0;
+        showQuestion();
+      });
+      box.appendChild(retry);
+      container.appendChild(box);
+      if (typeof onDone === "function") {
+        try { onDone(score); } catch (e) {}
+      }
+    }
+
+    showQuestion();
+  }
+
+  window.Quiz = { render: render };
+})();
+</script>
+    <script>
+window.Dashboard = {
+  render: function (el) {
+    var C = window.COURSES || [], P = window.Progress;
+    var done = 0, total = 0;
+    var cards = C.map(function (c) {
+      var pct = P ? P.percent(c.id) : 0, q = P ? P.getQuiz(c.id) : null;
+      done += pct >= 100 ? 1 : 0; total++;
+      return '<div class="card"><h3>' + (c.icon || "📘") + " " + c.title + "</h3>" +
+        '<div class="progress"><i style="display:block;height:100%;width:' + pct + '%;background:#7c5cff;border-radius:inherit"></i></div>' +
+        "<p>التقدم: <b>" + pct + "%</b> · نتيجة الاختبار: <b>" + (q === null || q === undefined ? "لم يُختبر" : q + "%") + "</b></p>" +
+        '<a class="btn" href="#/course/' + c.id + '">' + (pct ? "متابعة" : "ابدأ") + "</a></div>";
+    }).join("");
+    el.innerHTML = '<div class="container"><h2>لوحتي</h2><p>دورات مكتملة: <b>' + done + "</b> من " + total + '</p><div class="grid">' + cards + "</div></div>";
+  }
+};
+
+</script>
+    <script>
+(function () {
+  const appEl = document.getElementById('app');
+
+  function escapeHTML(str) {
+    if (str == null) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function updateActiveNav(hash) {
+    const links = document.querySelectorAll('header a[href^="#/"]');
+    links.forEach((link) => {
+      const href = link.getAttribute('href');
+      if (
+        href === hash ||
+        (href === '#/courses' && hash.startsWith('#/course/'))
+      ) {
+        link.classList.add('active');
+      } else {
+        link.classList.remove('active');
+      }
+    });
+  }
+
+  function renderCourseCard(course) {
+    const pct = window.Progress ? window.Progress.percent(course.id) : 0;
+    const quizScore = window.Progress ? window.Progress.getQuiz(course.id) : null;
+    const lessonsCount = Array.isArray(course.lessons) ? course.lessons.length : 0;
+
+    return `
+      <article class="card">
+        <div class="course-card-header" style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;margin-bottom:0.75rem;">
+          <span style="font-size:2rem;line-height:1;">${escapeHTML(course.icon || '📘')}</span>
+          <span class="badge">${escapeHTML(course.level || 'مبتدئ')}</span>
+        </div>
+        <h3>${escapeHTML(course.title)}</h3>
+        <p>${escapeHTML(course.desc)}</p>
+        <div style="margin:0.75rem 0;font-size:0.9rem;opacity:0.85;">
+          <span>الدروس: ${lessonsCount}</span>
+          ${quizScore !== null ? ` • <span>الاختبار: ${quizScore}%</span>` : ''}
+        </div>
+        <div class="progress" aria-label="نسبة التقدم ${pct}%">
+          <div class="progress-bar" style="width:${pct}%;"></div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:0.75rem;">
+          <small>التقدم: ${pct}%</small>
+          <a class="btn" href="#/course/${encodeURIComponent(course.id)}">${pct > 0 ? 'متابعة الدورة' : 'ابدأ الآن'}</a>
+        </div>
+      </article>
+    `;
+  }
+
+  function renderHome() {
+    const courses = Array.isArray(window.COURSES) ? window.COURSES : [];
+    const featured = courses.slice(0, 3);
+
+    appEl.innerHTML = `
+      <section class="hero">
+        <div class="container">
+          <h1>تعلّم مهارات المستقبل بخطوات عملية ومبسّطة</h1>
+          <p>منصة تعليمية عربية تفاعلية تتيح لك دراسة الدروس، تتبع تقدمك تلقائياً، واختبار فهمك في كل دورة.</p>
+          <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:1rem;">
+            <a class="btn" href="#/courses">تصفح الدورات</a>
+            <a class="btn btn-secondary" href="#/dashboard">لوحتي التعليمية</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="container" style="margin-top:2rem;">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;">
+          <h2>أبرز الدورات</h2>
+          <a href="#/courses">عرض الكل ←</a>
+        </div>
+        <div class="grid">
+          ${
+            featured.length
+              ? featured.map(renderCourseCard).join('')
+              : '<p class="card">لا توجد دورات متاحة حالياً.</p>'
+          }
+        </div>
+      </section>
+    `;
+  }
+
+  function renderCourses() {
+    const courses = Array.isArray(window.COURSES) ? window.COURSES : [];
+
+    appEl.innerHTML = `
+      <section class="container" style="margin-top:1.5rem;">
+        <div style="margin-bottom:1.25rem;">
+          <h1>جميع الدورات التدريبية</h1>
+          <p>اختر الدورة المناسبة لمستواك وابدأ التعلم فوراً.</p>
+        </div>
+        <div class="grid">
+          ${
+            courses.length
+              ? courses.map(renderCourseCard).join('')
+              : '<p class="card">لا توجد دورات متاحة حالياً.</p>'
+          }
+        </div>
+      </section>
+    `;
+  }
+
+  function renderCourseDetail(courseId) {
+    const courses = Array.isArray(window.COURSES) ? window.COURSES : [];
+    const course = courses.find((c) => String(c.id) === String(courseId));
+
+    if (!course) {
+      appEl.innerHTML = `
+        <section class="container" style="margin-top:2rem;">
+          <div class="card">
+            <h2>الدورة غير موجودة</h2>
+            <p>عذراً، لم يتم العثور على الدورة المطلوبة.</p>
+            <a class="btn" href="#/courses">العودة إلى الدورات</a>
+          </div>
+        </section>
+      `;
+      return;
+    }
+
+    const lessons = Array.isArray(course.lessons) ? course.lessons : [];
+    let selectedLessonIndex = 0;
+
+    const firstIncompleteIdx = lessons.findIndex(
+      (l) => !(window.Progress && window.Progress.isDone(course.id, l.id))
+    );
+    if (firstIncompleteIdx !== -1) {
+      selectedLessonIndex = firstIncompleteIdx;
+    }
+
+    function drawCourseView(showQuizMode = false) {
+      const pct = window.Progress ? window.Progress.percent(course.id) : 0;
+      const quizScore = window.Progress ? window.Progress.getQuiz(course.id) : null;
+      const currentLesson = lessons[selectedLessonIndex] || null;
+      const isCurrentDone =
+        currentLesson && window.Progress
+          ? window.Progress.isDone(course.id, currentLesson.id)
+          : false;
+
+      appEl.innerHTML = `
+        <section class="container" style="margin-top:1.5rem;">
+          <div class="card" style="margin-bottom:1.25rem;">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;">
+              <div>
+                <span style="font-size:1.75rem;margin-left:0.5rem;">${escapeHTML(course.icon || '📘')}</span>
+                <span class="badge">${escapeHTML(course.level || 'مبتدئ')}</span>
+                <h1 style="margin:0.5rem 0 0.25rem;">${escapeHTML(course.title)}</h1>
+                <p style="margin:0;">${escapeHTML(course.desc)}</p>
+              </div>
+              <a class="btn btn-secondary" href="#/courses">← كل الدورات</a>
+            </div>
+            <div style="margin-top:1rem;">
+              <div style="display:flex;justify-content:space-between;margin-bottom:0.35rem;">
+                <span>نسبة الإنجاز: <strong>${pct}%</strong></span>
+                <span>${quizScore !== null ? `درجة الاختبار: <strong>${quizScore}%</strong>` : 'الاختبار: لم يُنجز بعد'}</span>
+              </div>
+              <div class="progress">
+                <div class="progress-bar" style="width:${pct}%;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:start;">
+            <aside class="card">
+              <h3>محتوى الدورة (${lessons.length})</h3>
+              <ul style="list-style:none;padding:0;margin:0.75rem 0;display:flex;flex-direction:column;gap:0.5rem;">
+                ${lessons
+                  .map((lesson, idx) => {
+                    const done = window.Progress
+                      ? window.Progress.isDone(course.id, lesson.id)
+                      : false;
+                    const active = !showQuizMode && idx === selectedLessonIndex;
+                    return `
+                      <li>
+                        <button
+                          type="button"
+                          class="btn ${active ? '' : 'btn-secondary'}"
+                          data-lesson-idx="${idx}"
+                          style="width:100%;text-align:right;display:flex;align-items:center;justify-content:space-between;gap:0.5rem;"
+                        >
+                          <span>${idx + 1}. ${escapeHTML(lesson.title)}</span>
+                          <span>${done ? '✅' : '○'}</span>
+                        </button>
+                      </li>
+                    `;
+                  })
+                  .join('')}
+              </ul>
+              ${
+                Array.isArray(course.quiz) && course.quiz.length
+                  ? `<button type="button" id="start-quiz-btn" class="btn" style="width:100%;margin-top:0.5rem;">
+                      ${quizScore !== null ? 'إعادة اختبار الدورة' : 'بدء اختبار الدورة'}
+                    </button>`
+                  : ''
+              }
+            </aside>
+
+            <div class="card" id="course-stage">
+              ${
+                showQuizMode
+                  ? `<div id="quiz-container"></div>`
+                  : currentLesson
+                  ? `
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:0.5rem;margin-bottom:0.75rem;">
+                      <h2 style="margin:0;">${escapeHTML(currentLesson.title)}</h2>
+                      ${isCurrentDone ? '<span class="badge">مكتمل ✅</span>' : ''}
+                    </div>
+                    <p style="line-height:1.8;font-size:1.05rem;">${escapeHTML(currentLesson.content)}</p>
+                    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;margin-top:1.5rem;padding-top:1rem;border-top:1px solid rgba(0,0,0,0.08);">
+                      <button type="button" id="mark-done-btn" class="btn">
+                        ${isCurrentDone ? 'تم الإنجاز ✓' : 'تم'}
+                      </button>
+                      <div style="display:flex;gap:0.5rem;">
+                        ${
+                          selectedLessonIndex > 0
+                            ? `<button type="button" id="prev-lesson-btn" class="btn btn-secondary">الدرس السابق</button>`
+                            : ''
+                        }
+                        ${
+                          selectedLessonIndex < lessons.length - 1
+                            ? `<button type="button" id="next-lesson-btn" class="btn btn-secondary">الدرس التالي</button>`
+                            : Array.isArray(course.quiz) && course.quiz.length
+                            ? `<button type="button" id="next-to-quiz-btn" class="btn">الانتقال للاختبار</button>`
+                            : ''
+                        }
+                      </div>
+                    </div>
+                  `
+                  : '<p>لا توجد دروس في هذه الدورة.</p>'
+              }
+            </div>
+          </div>
+        </section>
+      `;
+
+      appEl.querySelectorAll('[data-lesson-idx]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedLessonIndex = Number(btn.getAttribute('data-lesson-idx'));
+          drawCourseView(false);
+        });
+      });
+
+      const markDoneBtn = document.getElementById('mark-done-btn');
+      if (markDoneBtn && currentLesson) {
+        markDoneBtn.addEventListener('click', () => {
+          if (window.Progress) {
+            window.Progress.markLesson(course.id, currentLesson.id);
+          }
+          if (selectedLessonIndex < lessons.length - 1) {
+            selectedLessonIndex += 1;
+            drawCourseView(false);
+          } else {
+            drawCourseView(false);
+          }
+        });
+      }
+
+      const prevBtn = document.getElementById('prev-lesson-btn');
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+          if (selectedLessonIndex > 0) {
+            selectedLessonIndex -= 1;
+            drawCourseView(false);
+          }
+        });
+      }
+
+      const nextBtn = document.getElementById('next-lesson-btn');
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          if (selectedLessonIndex < lessons.length - 1) {
+            selectedLessonIndex += 1;
+            drawCourseView(false);
+          }
+        });
+      }
+
+      const openQuiz = () => {
+        drawCourseView(true);
+        const quizContainer = document.getElementById('quiz-container');
+        if (quizContainer && window.Quiz && typeof window.Quiz.render === 'function') {
+          window.Quiz.render(quizContainer, course.quiz || [], (scorePercent) => {
+            if (window.Progress && typeof window.Progress.saveQuiz === 'function') {
+              window.Progress.saveQuiz(course.id, scorePercent);
+            }
+          });
+        }
+      };
+
+      const startQuizBtn = document.getElementById('start-quiz-btn');
+      if (startQuizBtn) {
+        startQuizBtn.addEventListener('click', openQuiz);
+      }
+
+      const nextToQuizBtn = document.getElementById('next-to-quiz-btn');
+      if (nextToQuizBtn) {
+        nextToQuizBtn.addEventListener('click', openQuiz);
+      }
+    }
+
+    drawCourseView(false);
+  }
+
+  function renderDashboard() {
+    appEl.innerHTML = `<section class="container" id="dashboard-root" style="margin-top:1.5rem;"></section>`;
+    const root = document.getElementById('dashboard-root');
+    if (root && window.Dashboard && typeof window.Dashboard.render === 'function') {
+      window.Dashboard.render(root);
+    }
+  }
+
+  function router() {
+    const rawHash = window.location.hash || '#/';
+    const hash = rawHash.startsWith('#') ? rawHash : `#${rawHash}`;
+
+    updateActiveNav(hash);
+
+    if (hash === '#/' || hash === '#') {
+      renderHome();
+    } else if (hash === '#/courses') {
+      renderCourses();
+    } else if (hash.startsWith('#/course/')) {
+      const courseId = decodeURIComponent(hash.slice('#/course/'.length));
+      renderCourseDetail(courseId);
+    } else if (hash === '#/dashboard') {
+      renderDashboard();
+    } else {
+      renderHome();
+    }
+
+    window.scrollTo(0, 0);
+  }
+
+  window.addEventListener('hashchange', router);
+  window.addEventListener('DOMContentLoaded', () => {
+    if (!window.location.hash) {
+      window.location.hash = '#/';
+    } else {
+      router();
+    }
+  });
+
+  if (document.readyState !== 'loading') {
+    if (!window.location.hash) {
+      window.location.hash = '#/';
+    } else {
+      router();
+    }
+  }
+})();
+
+
+</script>
+
+</body>
+</html>
