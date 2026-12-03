@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دليل مصر المحلي | مطاعم وكافيهات وخدمات</title>
+<style>
+:root{--bg:#0f1115;--card:#181b22;--card2:#20242d;--tx:#f2f3f5;--mut:#9aa1ae;--ac:#ff8a1f;--ac2:#ffc24d;--ok:#3ecf8e;--bd:#2a2f3a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.5}
+header{padding:22px 16px 14px;background:linear-gradient(135deg,#ff8a1f,#e5483b);color:#fff}
+header h1{margin:0;font-size:24px}header p{margin:4px 0 0;opacity:.92;font-size:14px}
+.wrap{max-width:900px;margin:0 auto;padding:0 14px}
+.panel{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin:14px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,select,input{font:inherit;color:var(--tx)}
+.btn{background:var(--ac);color:#1a1100;border:0;border-radius:12px;padding:10px 14px;font-weight:700;cursor:pointer}
+.btn.sec{background:var(--card2);color:var(--tx);border:1px solid var(--bd)}
+select,input[type=search]{background:var(--card2);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;min-width:0}
+input[type=search]{flex:1;min-width:150px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0}
+.chip{white-space:nowrap;background:var(--card2);border:1px solid var(--bd);border-radius:999px;padding:8px 14px;cursor:pointer}
+.chip.on{background:var(--ac);color:#1a1100;border-color:var(--ac);font-weight:700}
+.lbl{font-size:12px;color:var(--mut);margin:0 0 6px}
+#status{color:var(--mut);font-size:14px;margin:6px 0}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin:10px 0}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.name{font-size:17px;font-weight:700}
+.tag{display:inline-block;background:var(--card2);border-radius:8px;padding:2px 8px;font-size:12px;color:var(--mut);margin-inline-end:6px}
+.dist{color:var(--ac2);font-weight:700;white-space:nowrap;font-size:14px}
+.meta{color:var(--mut);font-size:13px;margin-top:6px}
+.acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.acts a{background:var(--card2);border:1px solid var(--bd);border-radius:10px;padding:7px 12px;color:var(--tx);text-decoration:none;font-size:14px}
+.rate{display:flex;gap:14px;align-items:center;margin-top:10px;flex-wrap:wrap;font-size:14px}
+.stars span{cursor:pointer;font-size:22px;color:#444}.stars span.on{color:var(--ac2)}
+.price span{cursor:pointer;font-weight:700;color:#555;margin-inline-end:2px}.price span.on{color:var(--ok)}
+.empty{text-align:center;color:var(--mut);padding:30px 10px}
+.note{font-size:12px;color:var(--mut);padding:10px 0 40px}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>🧭 دليل مصر المحلي</h1><p>مطاعم، كافيهات، وخدمات حواليك. اختار موقعك أو سيب الموقع يتحدد لوحده.</p></div></header>
+<div class="wrap">
+<div class="panel">
+  <div class="row">
+    <button class="btn" id="loc">📍 استخدم موقعي</button>
+    <select id="city"><option value="">أو اختار مدينة…</option></select>
+    <select id="rad"><option value="1000">1 كم</option><option value="2000" selected>2 كم</option><option value="5000">5 كم</option><option value="10000">10 كم</option></select>
+  </div>
+  <div id="status">اضغط "استخدم موقعي" أو اختار مدينة.</div>
+</div>
+<div class="panel">
+  <p class="lbl">التصنيف</p>
+  <div class="chips" id="cats"></div>
+  <div class="row" style="margin-top:12px">
+    <input type="search" id="q" placeholder="ابحث بالاسم…">
+    <select id="sort">
+      <option value="dist">الأقرب</option>
+      <option value="rating">الأعلى تقييمًا</option>
+      <option value="pl">الأرخص</option>
+      <option value="ph">الأغلى</option>
+      <option value="name">الاسم</option>
+    </select>
+  </div>
+</div>
+<div id="list"></div>
+<div class="note">البيانات محفوظة جوه الموقع من OpenStreetMap (خريطة مفتوحة يحدثها الناس)، فممكن مكان يكون ناقص أو قديم. التقييم والسعر اللي بتحطه إنت بيتحفظ على جهازك بس، والأماكن اللي مفيهاش تقييم بتظهر في آخر الترتيب عند الفرز بالتقييم أو السعر.</div>
+</div>
+<script>
+const CITIES={"القاهرة":[30.0444,31.2357],"الجيزة":[30.0131,31.2089],"مدينة نصر":[30.0561,31.3300],"مصر الجديدة":[30.0875,31.3225],"المعادي":[29.9602,31.2569],"6 أكتوبر":[29.9285,30.9188],"الشيخ زايد":[30.0392,30.9876],"التجمع الخامس":[30.0074,31.4913],"الإسكندرية":[31.2001,29.9187],"طنطا":[30.7865,31.0004],"المنصورة":[31.0409,31.3785],"الإسماعيلية":[30.5965,32.2715],"بورسعيد":[31.2653,32.3019],"السويس":[29.9668,32.5498],"الأقصر":[25.6872,32.6396],"أسوان":[24.0889,32.8998],"الغردقة":[27.2579,33.8116],"شرم الشيخ":[27.9158,34.3300],"أسيوط":[27.1809,31.1837]};
+const CATS=[
+ {id:"all",n:"الكل"},
+ {id:"restaurant",n:"🍽️ مطاعم",f:'["amenity"~"^(restaurant|fast_food)$"]'},
+ {id:"cafe",n:"☕ كافيهات",f:'["amenity"~"^(cafe|ice_cream)$"]'},
+ {id:"bakery",n:"🥐 مخابز وحلويات",f:'["shop"~"^(bakery|pastry|confectionery)$"]'},
+ {id:"health",n:"💊 صيدليات وعيادات",f:'["amenity"~"^(pharmacy|clinic|dentist|doctors|hospital)$"]'},
+ {id:"bank",n:"🏦 بنوك وATM",f:'["amenity"~"^(bank|atm)$"]'},
+ {id:"auto",n:"🔧 سيارات",f:'["shop"~"^(car_repair|car|tyres)$"]'},
+ {id:"care",n:"💈 حلاقة وتجميل",f:'["shop"~"^(hairdresser|beauty|barber)$"]'},
+ {id:"home",n:"🧺 خدمات منزل",f:'["shop"~"^(laundry|dry_cleaning|copyshop)$"]'}
+];
+const TAGN={restaurant:"مطعم",fast_food:"وجبات سريعة",cafe:"كافيه",ice_cream:"آيس كريم",pharmacy:"صيدلية",clinic:"عيادة",dentist:"أسنان",doctors:"دكتور",hospital:"مستشفى",bank:"بنك",atm:"ATM",bakery:"مخبز",pastry:"حلويات",confectionery:"حلويات",car_repair:"ورشة سيارات",car:"معرض سيارات",tyres:"إطارات",hairdresser:"حلاق",beauty:"تجميل",barber:"حلاق",laundry:"مغسلة",dry_cleaning:"دراي كلين",copyshop:"تصوير مستندات"};
+const $=s=>document.querySelector(s);
+let pos=null,items=[],cat="all",shown=40;
+const store=JSON.parse(localStorage.getItem("guide_user")||"{}");
+const save=()=>localStorage.setItem("guide_user",JSON.stringify(store));
+CITIES&&Object.keys(CITIES).forEach(c=>{const o=document.createElement("option");o.value=c;o.textContent=c;$("#city").appendChild(o)});
+$("#cats").innerHTML=CATS.map(c=>`<div class="chip${c.id=="all"?" on":""}" data-c="${c.id}">${c.n}</div>`).join("");
+$("#cats").onclick=e=>{const c=e.target.closest(".chip");if(!c)return;cat=c.dataset.c;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x==c));if(pos)load();};
+$("#loc").onclick=()=>{
+  if(!navigator.geolocation){$("#status").textContent="المتصفح مش بيدعم تحديد الموقع، اختار مدينة.";return}
+  $("#status").textContent="بحدد موقعك…";
+  navigator.geolocation.getCurrentPosition(p=>{pos=[p.coords.latitude,p.coords.longitude];$("#city").value="";load()},
+    ()=>{$("#status").textContent="مقدرتش أحدد موقعك. اسمح بالموقع أو اختار مدينة."},{enableHighAccuracy:true,timeout:15000});
+};
+$("#city").onchange=e=>{if(e.target.value){pos=CITIES[e.target.value];load()}};
+$("#rad").onchange=()=>{if(pos)load()};
+$("#q").oninput=()=>{shown=40;render()};
+$("#sort").onchange=()=>{shown=40;render()};
+const KINDS={restaurant:["restaurant","fast_food"],cafe:["cafe","ice_cream"],bakery:["bakery","pastry","confectionery"],health:["pharmacy","clinic","dentist","doctors","hospital"],bank:["bank","atm"],auto:["car_repair","car","tyres"],care:["hairdresser","beauty","barber"],home:["laundry","dry_cleaning","copyshop"]};
+const tileCache={};
+let DB=null;function getDB(){return DB||(DB=fetch("5-data.json").then(r=>r.json()))}
+async function getTile(i,j){return (await getDB())[i+"_"+j]||[]}
+let reqId=0;
+async function load(){
+  const my=++reqId,r=+$("#rad").value,[la,lo]=pos;shown=40;
+  const dLat=r/111320,dLon=r/(111320*Math.cos(la*Math.PI/180));
+  const i0=Math.floor((la-dLat)*4),i1=Math.floor((la+dLat)*4),j0=Math.floor((lo-dLon)*4),j1=Math.floor((lo+dLon)*4);
+  const ps=[];for(let i=i0;i<=i1;i++)for(let j=j0;j<=j1;j++)ps.push(getTile(i,j));
+  const rows=(await Promise.all(ps)).flat();
+  if(my!==reqId)return;
+  const allowed=cat=="all"?null:new Set(KINDS[cat]);
+  items=[];
+  rows.forEach((x,n)=>{
+    if(allowed&&!allowed.has(x[4]))return;
+    const d=hav(la,lo,x[0],x[1]);if(d>r)return;
+    items.push({id:x[0]+","+x[1]+x[2],name:x[2],en:x[3],kind:TAGN[x[4]]||x[4],cuisine:x[5],phone:x[6],hours:x[7],addr:"",lat:x[0],lon:x[1],d});
+  });
+  render();
+}
+function hav(a,b,c,d){const R=6371e3,x=Math.PI/180,dl=(c-a)*x,dg=(d-b)*x,h=Math.sin(dl/2)**2+Math.cos(a*x)*Math.cos(c*x)*Math.sin(dg/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+const fd=m=>m<1000?Math.round(m/10)*10+" م":(m/1000).toFixed(1)+" كم";
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function render(){
+  const qq=$("#q").value.trim().toLowerCase(),s=$("#sort").value;
+  let a=items.filter(i=>!qq||(i.name+" "+(i.en||"")).toLowerCase().includes(qq));
+  const R=i=>store[i.id]?.r||0,P=i=>store[i.id]?.p||0;
+  const cmp={dist:(x,y)=>x.d-y.d,name:(x,y)=>x.name.localeCompare(y.name,"ar"),
+    rating:(x,y)=>(R(y)-R(x))||x.d-y.d,
+    pl:(x,y)=>((P(x)||9)-(P(y)||9))||x.d-y.d,
+    ph:(x,y)=>(P(y)-P(x))||x.d-y.d}[s];
+  a.sort(cmp);
+  $("#status").textContent=a.length?`لقيت ${a.length} مكان${pos?" حواليك":""}.`:"";
+  if(!a.length){$("#list").innerHTML='<div class="empty">مفيش نتايج هنا. جرب مسافة أكبر أو تصنيف تاني.</div>';return}
+  $("#list").innerHTML=a.slice(0,shown).map(i=>{
+    const r=R(i),p=P(i),gm=`https://www.google.com/maps/search/?api=1&query=${i.lat},${i.lon}`;
+    return `<div class="card" data-id="${i.id}"><div class="top"><div><div class="name">${esc(i.name)}</div>${i.en&&i.en!=i.name?`<div class="meta" dir="ltr" style="text-align:right">${esc(i.en)}</div>`:""}<div style="margin-top:6px"><span class="tag">${esc(i.kind)}</span>${i.cuisine?`<span class="tag">${esc(i.cuisine.split(";").join("، "))}</span>`:""}</div></div><div class="dist">${fd(i.d)}</div></div>
+    ${i.addr?`<div class="meta">📌 ${esc(i.addr)}</div>`:""}${i.hours?`<div class="meta" dir="ltr" style="text-align:right">🕒 ${esc(i.hours)}</div>`:""}
+    <div class="rate"><span class="meta">تقييمك</span><div class="stars" title="تقييمك">${[1,2,3,4,5].map(n=>`<span data-r="${n}" class="${n<=r?"on":""}">★</span>`).join("")}</div>
+    <span class="meta">السعر</span><div class="price" title="مستوى السعر">${[1,2,3].map(n=>`<span data-p="${n}" class="${n<=p?"on":""}">ج</span>`).join("")}</div></div>
+    <div class="acts"><a target="_blank" rel="noopener" href="${gm}">🗺️ الخريطة</a><a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${i.lat},${i.lon}">🚗 اتجاهات</a>${i.phone?`<a href="tel:${esc(i.phone.split(";")[0].replace(/\s/g,""))}">📞 اتصل</a>`:""}${i.web?`<a target="_blank" rel="noopener" href="${esc(/^http/.test(i.web)?i.web:"https://"+i.web)}">🌐 الموقع</a>`:""}</div></div>`}).join("")+(a.length>shown?'<div class="row" style="justify-content:center;margin:14px"><button class="btn sec" id="more">عرض المزيد</button></div>':"");
+  const m=$("#more");if(m)m.onclick=()=>{shown+=40;render()};
+}
+$("#list").onclick=e=>{
+  const c=e.target.closest(".card");if(!c)return;const id=c.dataset.id,st=e.target.closest("[data-r]"),pr=e.target.closest("[data-p]");
+  if(!st&&!pr)return;store[id]=store[id]||{};
+  if(st){const v=+st.dataset.r;store[id].r=store[id].r==v?0:v}
+  if(pr){const v=+pr.dataset.p;store[id].p=store[id].p==v?0:v}
+  save();const y=scrollY;render();scrollTo(0,y);
+};
+</script>
+</body>
+</html>
