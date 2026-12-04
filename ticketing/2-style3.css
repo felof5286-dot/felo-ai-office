@@ -1,0 +1,72 @@
+/* style3.css: patch written by Gemini (check-in card contrast, seat legend colors) */
+/* 1) Check-in / Gate Scanner Card Light Theme (Initial Load + Active State) */
+.card:has(#code),
+.card:has(#ck),
+.card:has(#cam),
+.card:has(#out) {
+  background: #FFFFFF;
+  color: #0F172A;
+  border: 1px solid #CBD5E1;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+.card:has(#code) h1,
+.card:has(#code) h2,
+.card:has(#code) h3,
+.card:has(#out) h1,
+.card:has(#out) h2,
+.card:has(#out) h3,
+.card:has(#reader) h1,
+.card:has(video) h1,
+.card:has(.res) h1 {
+  color: #0F172A;
+}
+
+.card:has(#code) .mut,
+.card:has(#code) label,
+.card:has(#out) .mut {
+  color: #475569;
+}
+
+.card:has(#code) input,
+.card:has(#out) input {
+  background: #F8FAFC;
+  color: #0F172A;
+  border-color: #CBD5E1;
+}
+
+.card:has(#code) button.s,
+.card:has(#out) button.s {
+  background: #F1F5F9;
+  color: #0F172A;
+  border-color: #CBD5E1;
+}
+
+/* 2) Seat Map Legend Swatches (Override Inline Styles) */
+.legend i[style*="4c3f86"] {
+  background: #1E293B !important;
+  border: 1.5px solid #475569 !important;
+}
+
+.legend i[style*="92620b"] {
+  background: var(--vip) !important;
+  border: 1.5px solid #FDE047 !important;
+}
+
+.legend i[style*="--ok"] {
+  background: var(--pri) !important;
+  border: 1.5px solid #FFFFFF !important;
+  box-shadow: 0 0 6px rgba(255, 90, 31, 0.65);
+}
+
+.legend i[style*="2a2540"] {
+  background: repeating-linear-gradient(
+    -45deg,
+    #111827,
+    #111827 3px,
+    #1F2937 3px,
+    #1F2937 6px
+  ) !important;
+  border: 1.5px solid #334155 !important;
+  opacity: 0.65;
+}
